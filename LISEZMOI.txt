@@ -1,0 +1,29 @@
+Site public de Trackcover (pages statiques) — 11/12/2026
+  index.html                  page d'accueil (« bientôt disponible »)
+  confidentialite/index.html  page Confidentialité (même texte que app/web/confidentialite.html, H384)
+  .nojekyll                   GitHub Pages sert les fichiers tels quels
+  CNAME                       à créer une fois le domaine acheté (une ligne : le nom de domaine)
+
+1. Sur https://github.com/new : nom « trackcover-site », Public, sans README. Créer.
+
+2. Publier (PowerShell) :
+     cd C:\dev\trackcover-site
+     git init -b main
+     git add .
+     git commit -m "Site public Trackcover : accueil et confidentialité"
+     git remote add origin https://github.com/PernalongaGCB/trackcover-site.git
+     git push -u origin main
+
+3. Sur GitHub, dépôt trackcover-site → Settings → Pages → Source : « Deploy from a branch », Branch : main, dossier
+   « / (root) » → Save. Une ou deux minutes plus tard : https://pernalongagcb.github.io/trackcover-site/
+   (adresse provisoire, déjà publique).
+
+4. Domaine (quand il est acheté, trackcover.app) :
+   a. Chez OVH, zone DNS du domaine : supprimer d'abord les enregistrements A, AAAA et CNAME www créés par défaut
+      par OVH (GARDER les MX et le TXT « spf » : ils servent à contact@trackcover.app), puis ajouter :
+        4 enregistrements A sur le domaine nu (@) : 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153
+        1 enregistrement CNAME pour www : pernalongagcb.github.io.
+   b. Sur GitHub → Settings → Pages → Custom domain : le domaine (trackcover.app) → Save (crée le fichier CNAME).
+   c. Une fois le domaine vérifié (quelques minutes à quelques heures) : cocher « Enforce HTTPS ».
+   Le .app impose le HTTPS dans tous les navigateurs : le site ne s'affiche qu'une fois le certificat émis (c).
+   Adresse à donner à Yahoo : https://trackcover.app/confidentialite/
