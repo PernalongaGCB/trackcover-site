@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://trackcover.app/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/es/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/pt/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/de/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/confidentialite/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+</urlset>
