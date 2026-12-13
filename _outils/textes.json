@@ -1,6 +1,12 @@
 {
  "_reglages": {
-  "brevo_form_url": ""
+  "brevo_form_urls": {
+   "fr": "https://059784d0.sibforms.com/serve/MUIFALA_D9hWlHnctvg1YPPXb_dwnLMBff_dZDxzQ2rZm3zhAZ0LUAiDMz2FGn_xUOs92BU5cnjHc74pzPlDxrwUaet9WC3u-GWANNtNmGkGeZAfM_5wsAl0ikisd7QMpE2NZfwWWBob20cUkv6bCmn-jaUFbowzU8_tdJEG5FhtBM4fV1VL0drQ25owUAY-376Ji6pVDAAk8S9WlA==",
+   "en": "https://059784d0.sibforms.com/serve/MUIFAPwpjzgft2Lhv_N6kKDwOpGHN41v6GKRZjspe3xl-y-5oxRIsFQvLi32hEzOZXlIn08LKHedEATWeohkNqNgQWFqV46srOFyz-6xkbdPOH2GQlVRstfDhVn15dNGpgS73Z-j-YDcF-8-Cj6P7jtHvPvejturlQ8tDg3WC1XGjfVoMk5k36sKHxx75PBeZ_4v00WXJWxP4maJpQ==",
+   "es": "https://059784d0.sibforms.com/serve/MUIFAF12-Dg_wocsqPHo2zfO038Hpp9OxcUefrgvx0drc821MK7Ko16NFDShm8GAS3xVAYb3NNrDWaCSu10HLC23CxE_CA3VIGHDhP2WfRo315xBB4b_D9i6zD5LT1gRMsFZOF-P__rcYoXQvhelSLrqNysN0iMRPmUXC2ycTMNpOsKQrbZHB4YeqE4l1hUQgoiAJ-IQwlb34sFY5A==",
+   "pt": "https://059784d0.sibforms.com/serve/MUIFACAef0IbFCz3ROm9kdKJlAFkQTV0Hk6idg5nSVAzJdAj2e-YZbxVhaRXOJUno_h6_g5_YSpEAI8V9wFy1qTLbETg-SYx1uxsabJi4d-4byLm5EyR0VgofYvRnS1cH9ZAaewe12yitg4oNXsz75TYEcsoKDq7sgbW-uQs5Xk-KUF34YxvLi5SuTUQRCnp6QGG8lOP1CdFq5_g2g==",
+   "de": "https://059784d0.sibforms.com/serve/MUIFAM9dDFcWSSIGnPQjfXvvaaBMp2ZnA6kopdrN5m1lXuW6phTLpBtKHy8cFmmVHomPvUj4Z8DwV2XrgYFT6Z71vBCba25i_dTumm4e-wN4UJMPRWIXXLnfvO536Aaw1XhJWMAwZjYqqJsJ_s81rk_HNI26V_zL0fy9fQLLikf75uSxtkKmC5MoEc41aYqzRzVnOgsW7iZNOPMCFQ=="
+  }
  },
  "fr": {
   "langue": "Langue",

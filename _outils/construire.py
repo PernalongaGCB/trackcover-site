@@ -8,7 +8,8 @@ Utilisation (depuis C:\\dev\\trackcover-site) :
   python _outils\\construire.py
 
 Les textes se modifient dans _outils\\textes.json (une entrée par langue) ; l'adresse du
-formulaire Brevo se met dans "_reglages" → "brevo_form_url". Ne pas modifier les index.html
+formulaire Brevo de chaque langue se met dans "_reglages" → "brevo_form_urls" (un formulaire
+par langue, décision du 13/12/2026 ; une langue sans adresse affiche « bientôt »). Ne pas modifier les index.html
 à la main : ils sont réécrits à chaque construction.
 """
 import datetime
@@ -54,7 +55,7 @@ def remplir(gabarit, valeurs):
 def main():
     textes = json.loads((ICI / "textes.json").read_text(encoding="utf-8"))
     reglages = textes.pop("_reglages", {})
-    brevo = reglages.get("brevo_form_url", "").strip()
+    brevo_par_langue = reglages.get("brevo_form_urls", {})
     modele = (ICI / "modele.html").read_text(encoding="utf-8")
 
     alternates = "\n".join(
@@ -83,7 +84,7 @@ def main():
         page = (page.replace("[[ALTERNATES]]", alternates)
                     .replace("[[JSONLD]]", json.dumps(jsonld, ensure_ascii=False, indent=1).replace("</", "<\\/"))
                     .replace("[[LANGUES]]", langues)
-                    .replace("[[BREVO]]", brevo)
+                    .replace("[[BREVO]]", (brevo_par_langue.get(lang) or "").strip())
                     .replace("[[MESSAGES]]", json.dumps({k: t[k] for k in MESSAGES}, ensure_ascii=False))
                     .replace("[[SUGGESTIONS]]", json.dumps(suggestions, ensure_ascii=False)))
         sortie = RACINE / chemin(lang).strip("/") / "index.html"
