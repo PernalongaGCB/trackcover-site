@@ -53,5 +53,101 @@
   <url>
     <loc>https://trackcover.app/confidentialite/</loc>
     <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/en/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/es/privacidad/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/pt/privacidade/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/de/datenschutz/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/conditions/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/condiciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/nutzungsbedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/conditions/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/en/terms/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/condiciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/nutzungsbedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/conditions/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/es/condiciones/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/condiciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/nutzungsbedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/conditions/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/pt/termos/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/condiciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/nutzungsbedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/conditions/"/>
+  </url>
+  <url>
+    <loc>https://trackcover.app/de/nutzungsbedingungen/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://trackcover.app/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trackcover.app/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trackcover.app/es/condiciones/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://trackcover.app/de/nutzungsbedingungen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trackcover.app/conditions/"/>
   </url>
 </urlset>

@@ -4,13 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Trackcover — Confidentialité / Privacy</title>
-<meta name="description" content="Ce que Trackcover lit dans vos mails, ce qu'il garde et ce qu'il n'en fait jamais. What Trackcover reads, keeps and never does with your emails.">
+<meta name="theme-color" content="#2f4fb5">
+<title>Trackcover — Confidentialité</title>
+<meta name="description" content="Ce que Trackcover lit dans vos mails, ce qu&#x27;il garde et ce qu&#x27;il n&#x27;en fait jamais.">
 <link rel="canonical" href="https://trackcover.app/confidentialite/">
+<link rel="alternate" hreflang="fr" href="https://trackcover.app/confidentialite/">
+<link rel="alternate" hreflang="en" href="https://trackcover.app/en/privacy/">
+<link rel="alternate" hreflang="es" href="https://trackcover.app/es/privacidad/">
+<link rel="alternate" hreflang="pt" href="https://trackcover.app/pt/privacidade/">
+<link rel="alternate" hreflang="de" href="https://trackcover.app/de/datenschutz/">
+<link rel="alternate" hreflang="x-default" href="https://trackcover.app/confidentialite/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trackcover">
-<meta property="og:title" content="Trackcover — Confidentialité / Privacy">
+<meta property="og:title" content="Trackcover — Confidentialité">
+<meta property="og:description" content="Ce que Trackcover lit dans vos mails, ce qu&#x27;il garde et ce qu&#x27;il n&#x27;en fait jamais.">
 <meta property="og:url" content="https://trackcover.app/confidentialite/">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://trackcover.app/img/partage-fr.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,200 +30,67 @@
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --texte:#e8eaf0; --texte-2:#a3a8b5; --fond:#121419; --surface:#1b1e25; --bord:#2c303a; --marque:#8fa6ff; } }
 body { margin:0; background:var(--fond); color:var(--texte); line-height:1.6; }
-main { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
-h1 { font-size:2rem; margin:0 0 4px; } h2 { font-size:1.2rem; margin:32px 0 8px; }
+main { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
+header.haut { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 28px; }
+.logo { display:inline-flex; align-items:center; gap:10px; font-size:1.2rem; font-weight:700; color:var(--texte); text-decoration:none; }
+nav.langues { display:flex; gap:4px; font-size:.9rem; }
+nav.langues a { padding:4px 8px; border-radius:8px; text-decoration:none; color:var(--texte-2); font-weight:600; }
+nav.langues a[aria-current] { background:var(--surface); border:1px solid var(--bord); color:var(--texte); }
+h1 { font-size:2rem; margin:0 0 4px; } h2 { font-size:1.2rem; margin:20px 0 8px; }
 .maj { color:var(--texte-2); margin:0 0 24px; }
 section.carte { background:var(--surface); border:1px solid var(--bord); border-radius:14px; padding:4px 22px 18px; margin:18px 0; }
 a { color:var(--marque); } ul { padding-left:20px; } li { margin:4px 0; }
-nav.langues { margin:0 0 20px; } hr { border:none; border-top:1px solid var(--bord); margin:48px 0; }
+footer.bas { margin-top:40px; padding-top:20px; border-top:1px solid var(--bord); color:var(--texte-2); font-size:.95rem; text-align:center; }
 </style>
 </head>
 <body>
 <main>
-<nav class="langues"><a href="#fr">Français</a> · <a href="#en">English</a></nav>
-
-<article id="fr" lang="fr">
+<header class="haut">
+<a class="logo" href="/" translate="no"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f4fb5"/><path d="M9 21.5 16 9l7 12.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21.5" r="2.4" fill="#fff"/></svg>Trackcover</a>
+<nav class="langues" aria-label="Langue" translate="no"><a href="/confidentialite/" hreflang="fr" lang="fr" title="Français" aria-current="page">FR</a><a href="/en/privacy/" hreflang="en" lang="en" title="English">EN</a><a href="/es/privacidad/" hreflang="es" lang="es" title="Español">ES</a><a href="/pt/privacidade/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/de/datenschutz/" hreflang="de" lang="de" title="Deutsch">DE</a></nav>
+</header>
+<article>
 <h1>Confidentialité</h1>
-<p class="maj">Dernière mise à jour : 12 décembre 2026</p>
-
-<p>Trackcover vous montre, au même endroit, vos achats faits en ligne et le suivi de vos colis. Pour cela, Trackcover lit les
-mails de commande et de livraison des boîtes que vous choisissez de connecter. Cette page dit ce que Trackcover lit, ce
-qu'il garde, ce qu'il n'en fait jamais, et comment tout arrêter.</p>
-
+<p class="maj">Dernière mise à jour : 13 décembre 2026</p>
+<p>Trackcover vous montre, au même endroit, vos achats faits en ligne et le suivi de vos colis. Pour cela, Trackcover lit les mails de commande et de livraison des boîtes que vous choisissez de connecter. Cette page dit ce que Trackcover lit, ce qu'il garde, ce qu'il n'en fait jamais, et comment tout arrêter.</p>
 <section class="carte">
 <h2>Ce que Trackcover lit</h2>
-<ul>
-<li>Seulement les boîtes que vous connectez vous-même, après l'écran d'autorisation de votre fournisseur (Google,
-Microsoft, Yahoo / AOL) ou avec le mot de passe que vous donnez pour une boîte IMAP (La Poste…).</li>
-<li>Un accès en <b>lecture seule</b> : Trackcover n'envoie, ne supprime et ne modifie jamais un mail.</li>
-<li>Parmi vos mails, seulement ceux qui concernent une commande, un envoi ou une livraison.</li>
-<li>Pour vous connecter à Trackcover avec Google ou Microsoft : votre nom, votre adresse et l'identifiant de votre compte,
-jamais l'accès à vos mails.</li>
-</ul>
+<ul><li>Seulement les boîtes que vous connectez vous-même, après l'écran d'autorisation de votre fournisseur (Google, Microsoft, Yahoo / AOL) ou avec le mot de passe que vous donnez pour une boîte IMAP (La Poste…).</li><li>Un accès en <b>lecture seule</b> : Trackcover n'envoie, ne supprime et ne modifie jamais un mail.</li><li>Parmi vos mails, seulement ceux qui concernent une commande, un envoi ou une livraison.</li><li>Pour vous connecter à Trackcover avec Google ou Microsoft : votre nom, votre adresse et l'identifiant de votre compte, jamais l'accès à vos mails.</li></ul>
 </section>
-
 <section class="carte">
 <h2>Ce que Trackcover garde</h2>
-<ul>
-<li>Les informations tirées des mails de commande : marchand, numéro de commande, articles, montant, dates, numéro de
-suivi, transporteur, étapes de livraison, et la boîte d'où vient chaque mail.</li>
-<li>Le <b>contenu des mails n'est pas conservé</b>.</li>
-<li>Les clés d'accès à vos boîtes (jetons, mot de passe IMAP), <b>chiffrées</b>.</li>
-<li>Les comptes Google ou Microsoft avec lesquels vous vous connectez à Trackcover, et vos sessions ouvertes.</li>
-</ul>
+<ul><li>Les informations tirées des mails de commande : marchand, numéro de commande, articles, montant, dates, numéro de suivi, transporteur, étapes de livraison, et la boîte d'où vient chaque mail.</li><li>Le <b>contenu des mails n'est pas conservé</b>.</li><li>Les clés d'accès à vos boîtes (jetons, mot de passe IMAP), <b>chiffrées</b>.</li><li>Les comptes Google ou Microsoft avec lesquels vous vous connectez à Trackcover, et vos sessions ouvertes.</li></ul>
 </section>
-
 <section class="carte">
 <h2>Ce que Trackcover n'en fait jamais</h2>
-<ul>
-<li>Les données issues de vos boîtes servent uniquement à vous afficher vos achats et vos colis.</li>
-<li>Elles ne sont ni vendues ni transmises à des tiers, et ne servent pas à la publicité.</li>
-<li>Aucune personne ne lit vos mails : le traitement est automatique.</li>
-<li>Vous ne voyez que vos données ; une boîte partagée entre deux comptes n'ouvre jamais les autres boîtes de l'autre
-compte.</li>
-</ul>
+<ul><li>Les données issues de vos boîtes servent uniquement à vous afficher vos achats et vos colis.</li><li>Elles ne sont ni vendues ni transmises à des tiers, et ne servent pas à la publicité.</li><li>Aucune personne ne lit vos mails : le traitement est automatique.</li><li>Vous ne voyez que vos données ; une boîte partagée entre deux comptes n'ouvre jamais les autres boîtes de l'autre compte.</li><li>L'utilisation et le transfert vers toute autre application des informations reçues des API Google respectent les <a href="https://developers.google.com/terms/api-services-user-data-policy?hl=fr">règles sur les données utilisateur des services d'API Google</a>, y compris les exigences d'utilisation limitée (« Limited Use »).</li></ul>
 </section>
-
 <section class="carte">
 <h2>Comment Trackcover est financé</h2>
-<p>Trackcover est gratuit et n'a aujourd'hui aucune source de revenu. Si cela change, vous en serez informé avant, et
-rien de ce qui est écrit ci-dessus ne changera sans votre accord.</p>
+<p>Trackcover est gratuit et n'a aujourd'hui aucune source de revenu. Si cela change, vous en serez informé avant, et rien de ce qui est écrit ci-dessus ne changera sans votre accord.</p>
 </section>
-
 <section class="carte">
 <h2>Vos choix</h2>
-<ul>
-<li><b>Retirer l'accès</b> à une boîte : depuis votre fournisseur, à tout moment —
-<a href="https://myaccount.google.com/permissions">Google</a>,
-<a href="https://account.live.com/consent/Manage">Microsoft</a>,
-<a href="https://login.yahoo.com/myaccount/security/">Yahoo / AOL</a> ; pour une boîte IMAP, en changeant le
-mot de passe donné à Trackcover.</li>
-<li><b>Effacer vos données</b> : écrivez à l'adresse ci-dessous ; votre compte, vos boîtes, vos commandes et les clés
-d'accès sont effacés. Un bouton d'effacement dans l'application est en préparation.</li>
-<li>Vous disposez des droits d'accès, de rectification, d'effacement et d'opposition prévus par le RGPD, et pouvez
-saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</li>
-</ul>
+<ul><li><b>Retirer l'accès</b> à une boîte : depuis votre fournisseur, à tout moment — <a href="https://myaccount.google.com/permissions">Google</a>, <a href="https://account.live.com/consent/Manage">Microsoft</a>, <a href="https://login.yahoo.com/myaccount/security/">Yahoo / AOL</a> ; pour une boîte IMAP, en changeant le mot de passe donné à Trackcover.</li><li><b>Effacer vos données</b> : écrivez à l'adresse ci-dessous ; votre compte, vos boîtes, vos commandes et les clés d'accès sont effacés. Un bouton d'effacement dans l'application est en préparation.</li><li>Vous disposez des droits d'accès, de rectification, d'effacement et d'opposition prévus par le RGPD, et pouvez saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</li></ul>
 </section>
-
 <section class="carte">
 <h2>Sécurité</h2>
-<ul>
-<li>Clés d'accès chiffrées au repos, jamais écrites dans les journaux.</li>
-<li>Connexion à Trackcover protégée (session révocable, cookie inaccessible aux scripts).</li>
-<li>Le moins de données possible : seulement ce qu'il faut pour afficher vos achats.</li>
-</ul>
+<ul><li>Clés d'accès chiffrées au repos, jamais écrites dans les journaux.</li><li>Connexion à Trackcover protégée (session révocable, cookie inaccessible aux scripts).</li><li>Le moins de données possible : seulement ce qu'il faut pour afficher vos achats.</li></ul>
 </section>
-
+<section class="carte">
+<h2>Âge minimum</h2>
+<p>Trackcover est réservé aux personnes de 15 ans et plus.</p>
+</section>
 <section class="carte">
 <h2>Liste d'attente (site trackcover.app)</h2>
-<ul>
-<li>Si vous vous inscrivez à la liste d'attente, nous gardons seulement votre adresse e-mail, la langue de la page et la date de votre accord.</li>
-<li>Elle sert uniquement à vous prévenir de l'ouverture de la bêta et du lancement de Trackcover. Aucune publicité, aucune revente, aucun partage.</li>
-<li>Vous confirmez votre inscription en cliquant sur le lien de l'e-mail de confirmation (double confirmation).</li>
-<li>Les inscriptions sont gérées pour notre compte par Brevo (Sendinblue SAS, France), qui les héberge dans l'Union européenne.</li>
-<li>Chaque e-mail contient un lien de désinscription. Vous pouvez aussi demander la suppression de votre adresse à contact@trackcover.app.</li>
-<li>Votre adresse est supprimée de la liste 3 ans après votre dernier contact avec nous (inscription, confirmation, clic sur un lien de nos e-mails ou message de votre part ; la simple ouverture d'un e-mail ne compte pas), ou plus tôt si vous vous désinscrivez. Seules des statistiques anonymes (nombre d'inscrits par langue et par mois) sont conservées ensuite.</li>
-</ul>
+<ul><li>Si vous vous inscrivez à la liste d'attente, nous gardons seulement votre adresse e-mail, la langue de la page et la date de votre accord.</li><li>Elle sert uniquement à vous prévenir de l'ouverture de la bêta et du lancement de Trackcover. Aucune publicité, aucune revente, aucun partage.</li><li>Vous confirmez votre inscription en cliquant sur le lien de l'e-mail de confirmation (double confirmation).</li><li>Les inscriptions sont gérées pour notre compte par Brevo (Sendinblue SAS, France), qui les héberge dans l'Union européenne.</li><li>Chaque e-mail contient un lien de désinscription. Vous pouvez aussi demander la suppression de votre adresse à contact@trackcover.app.</li><li>Votre adresse est supprimée de la liste 3 ans après votre dernier contact avec nous (inscription, confirmation, clic sur un lien de nos e-mails ou message de votre part ; la simple ouverture d'un e-mail ne compte pas), ou plus tôt si vous vous désinscrivez. Seules des statistiques anonymes (nombre d'inscrits par langue et par mois) sont conservées ensuite.</li></ul>
 </section>
-
 <section class="carte">
 <h2>Contact</h2>
-<p>Trackcover — Radouane El Harnafi, développeur indépendant, France.<br>
-<a href="mailto:contact@trackcover.app">contact@trackcover.app</a></p>
+<p>Trackcover — Radouane El Harnafi, développeur indépendant, France.<br><a href="mailto:contact@trackcover.app">contact@trackcover.app</a><br>Voir aussi les <a href="/conditions/">conditions d'utilisation</a>.</p>
 </section>
 </article>
-
-<hr>
-
-<article id="en" lang="en">
-<h1>Privacy</h1>
-<p class="maj">Last updated: 12 December 2026</p>
-
-<p>Trackcover shows you, in one place, the orders you placed online and the delivery status of your parcels. To do so,
-Trackcover reads the order and shipping emails of the mailboxes you choose to connect. This page explains what Trackcover
-reads, what it keeps, what it never does with it, and how to stop everything.</p>
-
-<section class="carte">
-<h2>What Trackcover reads</h2>
-<ul>
-<li>Only the mailboxes you connect yourself, through your provider's consent screen (Google, Microsoft, Yahoo / AOL)
-or with the password you provide for an IMAP mailbox.</li>
-<li><b>Read-only</b> access: Trackcover never sends, deletes or changes an email.</li>
-<li>Among your emails, only those about an order, a shipment or a delivery.</li>
-<li>To sign in to Trackcover with Google or Microsoft: your name, email address and account identifier, never access to
-your emails.</li>
-</ul>
-</section>
-
-<section class="carte">
-<h2>What Trackcover keeps</h2>
-<ul>
-<li>Details extracted from order emails: merchant, order number, items, amount, dates, tracking number, carrier,
-delivery steps, and the mailbox each email came from.</li>
-<li><b>Email content is not stored.</b></li>
-<li>Access keys to your mailboxes (tokens, IMAP password), <b>encrypted</b>.</li>
-<li>The Google or Microsoft accounts you sign in with, and your open sessions.</li>
-</ul>
-</section>
-
-<section class="carte">
-<h2>What Trackcover never does</h2>
-<ul>
-<li>Data from your mailboxes is used only to show you your orders and parcels.</li>
-<li>It is not sold or shared with third parties, and not used for advertising.</li>
-<li>No person reads your emails: processing is automatic.</li>
-<li>You only see your own data.</li>
-</ul>
-</section>
-
-<section class="carte">
-<h2>How Trackcover is funded</h2>
-<p>Trackcover is free and has no revenue today. If this changes, you will be told beforehand, and nothing written above
-will change without your consent.</p>
-</section>
-
-<section class="carte">
-<h2>Your choices</h2>
-<ul>
-<li><b>Revoke access</b> to a mailbox at any time from your provider:
-<a href="https://myaccount.google.com/permissions">Google</a>,
-<a href="https://account.live.com/consent/Manage">Microsoft</a>,
-<a href="https://login.yahoo.com/myaccount/security/">Yahoo / AOL</a>; for an IMAP mailbox, change the password
-given to Trackcover.</li>
-<li><b>Delete your data</b>: write to the address below; your account, mailboxes, orders and access keys are deleted.
-An in-app delete button is in preparation.</li>
-<li>You have the rights of access, rectification, erasure and objection under the GDPR, and may contact the French
-data protection authority (<a href="https://www.cnil.fr">CNIL</a>).</li>
-</ul>
-</section>
-
-<section class="carte">
-<h2>Security</h2>
-<ul>
-<li>Access keys encrypted at rest, never written to logs.</li>
-<li>Protected sign-in (revocable sessions, cookie not readable by scripts).</li>
-<li>As little data as possible: only what is needed to show your orders.</li>
-</ul>
-</section>
-
-<section class="carte">
-<h2>Waitlist (trackcover.app website)</h2>
-<ul>
-<li>If you join the waitlist, we only keep your email address, the language of the page and the date of your consent.</li>
-<li>It is only used to tell you when the Trackcover beta and launch open. No advertising, no resale, no sharing.</li>
-<li>You confirm your sign-up by clicking the link in the confirmation email (double opt-in).</li>
-<li>Sign-ups are managed on our behalf by Brevo (Sendinblue SAS, France), which hosts them in the European Union.</li>
-<li>Every email includes an unsubscribe link. You can also ask for your address to be deleted at contact@trackcover.app.</li>
-<li>Your address is removed from the list 3 years after your last contact with us (sign-up, confirmation, clicking a link in our emails or a message from you; simply opening an email does not count), or earlier if you unsubscribe. Only anonymous statistics (number of sign-ups per language and per month) are kept afterwards.</li>
-</ul>
-</section>
-
-<section class="carte">
-<h2>Contact</h2>
-<p>Trackcover — Radouane El Harnafi, independent developer, France.<br>
-<a href="mailto:contact@trackcover.app">contact@trackcover.app</a></p>
-</section>
-</article>
+<footer class="bas"><a href="/">Accueil</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/conditions/">Conditions d'utilisation</a> · <a href="mailto:contact@trackcover.app">contact@trackcover.app</a></footer>
 </main>
 </body>
 </html>
