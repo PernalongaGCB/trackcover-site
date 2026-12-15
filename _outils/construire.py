@@ -12,6 +12,13 @@ Les textes se modifient dans _outils\\textes.json (une entrée par langue) ; l'a
 formulaire Brevo de chaque langue se met dans "_reglages" → "brevo_form_urls" (un formulaire
 par langue, décision du 13/12/2026 ; une langue sans adresse affiche « bientôt »). Ne pas modifier les index.html
 à la main : ils sont réécrits à chaque construction.
+
+Questions facultatives de la liste d'attente (décision du 14/12/2026, option (b), puis option 1 du 15/12/2026) :
+pour les langues listées dans "_reglages" → "brevo_questions" (celles dont le formulaire Brevo a reçu les 8
+champs), un clic sur le bouton affiche aussitôt les questions sur la même page, sans redemander l'adresse ;
+l'inscription part UNE seule fois vers Brevo (un seul mail de confirmation) : au clic sur « Envoyer » (avec les
+réponses), sur « Passer », ou quand la personne quitte ou masque la page (adresse seule). Valeurs envoyées :
+numéros des catégories Brevo, liste JSON pour les choix multiples (fiche trackcover-brevo-questions-2026-12-14).
 """
 import datetime
 import html
@@ -34,7 +41,44 @@ FORMULAIRE = """<form class="attente" novalidate>
       <label class="accord"><input type="checkbox" name="OPT_IN" value="1" required> <span>{{{accord}}}</span></label>
       <div class="piege" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
       <p class="message" role="status" aria-live="polite"></p>
-    </form>"""
+    </form>[[QUESTIONS]]"""
+
+MESSAGERIES = [("Gmail", "Gmail"), ("Outlook-Hotmail-Live", "Outlook / Hotmail / Live"), ("Orange-Wanadoo", "Orange / Wanadoo"),
+               ("SFR-Neuf", "SFR / Neuf"), ("Free", "Free"), ("laposte.net", "laposte.net"), ("iCloud", "iCloud"),
+               ("Yahoo-AOL", "Yahoo / AOL"), ("Autre", None)]
+SITES = [("Amazon", "Amazon"), ("AliExpress-Temu-Shein", "AliExpress / Temu / Shein"), ("Vinted", "Vinted"),
+         ("Leboncoin", "Leboncoin"), ("Cdiscount", "Cdiscount"), ("Fnac-Darty", "Fnac / Darty"), ("Autre", None)]
+
+
+def questions(q):
+    """Bloc des 8 questions facultatives (affiché après le clic, voir l'en-tête). Les valeurs sont celles de Brevo :
+    texte exact pour les choix multiples, numéro (1, 2, 3…) pour les catégories, 1 pour la case bêta."""
+    e = lambda x: html.escape(x, quote=True)
+
+    def cases(nom, titre, options):
+        lignes = "".join(f'<label><input type="checkbox" data-groupe="{nom}" value="{e(v)}"> {e(l or q["autre"])}</label>'
+                         for v, l in options)
+        return f'<fieldset><legend>{e(titre)}</legend><div class="cases">{lignes}</div></fieldset>'
+
+    def liste(nom, titre, libelles):
+        opts = "".join(f'<option value="{i}">{e(l)}</option>' for i, l in enumerate(libelles, 1))
+        return (f'<label class="liste">{e(titre)}<select name="{nom}"><option value="">{e(q["choisir"])}</option>'
+                f'{opts}</select></label>')
+
+    source = ["Capoeira", "Facebook", "Instagram", "TikTok", q["v_bouche"], q["autre"]]
+    return ('\n    <div class="questions" hidden>'
+            f'<p class="q-titre">{e(q["titre"])}</p><p class="q-intro">{e(q["intro"])}</p>'
+            + cases("MESSAGERIES", q["messageries"], MESSAGERIES)
+            + liste("TELEPHONE", q["telephone"], q["v_tel"])
+            + liste("PAYS", q["pays"], q["v_pays"])
+            + liste("PROFIL", q["profil"], q["v_profil"])
+            + liste("COMMANDES_MOIS", q["commandes"], q["v_cmd"])
+            + cases("SITES", q["sites"], SITES)
+            + liste("SOURCE", q["source"], source)
+            + f'<label class="beta"><input type="checkbox" name="BETA" value="1"> {e(q["beta"])}</label>'
+            + f'<div class="q-boutons"><button type="button" class="q-envoyer">{e(q["envoyer"])}</button>'
+            f'<button type="button" class="q-passer">{e(q["passer"])}</button></div>'
+            '<p class="message" role="status" aria-live="polite"></p></div>')
 
 
 def chemin(lang):
@@ -161,6 +205,7 @@ def main():
     textes = json.loads((ICI / "textes.json").read_text(encoding="utf-8"))
     reglages = textes.pop("_reglages", {})
     brevo_par_langue = reglages.get("brevo_form_urls", {})
+    avec_questions = set(reglages.get("brevo_questions", []))
     modele = (ICI / "modele.html").read_text(encoding="utf-8")
 
     alternates = "\n".join(
@@ -170,6 +215,7 @@ def main():
 
     for lang in LANGUES:
         t = dict(textes[lang])
+        q = t.pop("questions", None)
         url = SITE + chemin(lang)
         t.update(lang=lang, url=url, chemin=chemin(lang), og_locale=LOCALES[lang],
                  cgu=TL.TEXTES[lang]["ui"]["cgu"], cgu_url=TL.CHEMINS[lang]["cgu"])
@@ -187,6 +233,7 @@ def main():
         page = modele
         page = page.replace("[[FORMULAIRE]]", FORMULAIRE)
         page = remplir(page, t)
+        page = page.replace("[[QUESTIONS]]", questions(q) if (lang in avec_questions and q) else "")
         page = (page.replace("[[ALTERNATES]]", alternates)
                     .replace("[[JSONLD]]", json.dumps(jsonld, ensure_ascii=False, indent=1).replace("</", "<\\/"))
                     .replace("[[LANGUES]]", langues)

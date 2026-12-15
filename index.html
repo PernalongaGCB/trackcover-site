@@ -55,6 +55,7 @@
 @media (prefers-color-scheme: dark) { :root { --texte:#e8eaf0; --texte-2:#a3a8b5; --fond:#121419; --surface:#1b1e25; --bord:#2c303a;
   --marque:#8fa6ff; --marque-txt:#121419; --ok:#5fc48a; --route:#e5b35a; --presume:#a99bf0; --relais:#69bfdc; } }
 * { box-sizing:border-box; }
+[hidden] { display:none !important; }
 body { margin:0; background:var(--fond); color:var(--texte); line-height:1.6; }
 a { color:var(--marque); }
 .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
@@ -78,6 +79,19 @@ form.attente button:disabled { opacity:.6; cursor:default; }
 .piege { position:absolute; left:-5000px; width:1px; height:1px; overflow:hidden; }
 .message { flex-basis:100%; min-height:1.4em; font-size:.95rem; margin:0; }
 .message.ok { color:var(--ok); } .message.erreur { color:#c0392b; }
+.questions { background:var(--surface); border:1px solid var(--bord); border-radius:16px; padding:16px 18px; text-align:left; }
+.final .questions { max-width:560px; margin:0 auto; }
+.questions .q-titre { font-weight:700; font-size:1.1rem; margin:0; } .questions .q-intro { color:var(--texte-2); margin:2px 0 12px; font-size:.95rem; }
+.questions fieldset { border:0; margin:0 0 12px; padding:0; } .questions legend, .questions label.liste { font-weight:600; font-size:.95rem; }
+.questions .cases { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:.93rem; }
+.questions label.liste { display:flex; flex-direction:column; gap:4px; margin:0 0 12px; }
+.questions select { font:inherit; font-weight:400; padding:8px 10px; border-radius:10px; border:1px solid var(--bord); background:var(--fond); color:var(--texte); }
+.questions .beta { display:flex; gap:8px; align-items:center; margin:4px 0 14px; font-size:.95rem; }
+.questions .q-boutons { display:flex; gap:10px; flex-wrap:wrap; }
+.questions button { font:inherit; font-weight:600; padding:10px 18px; border-radius:12px; cursor:pointer; }
+.questions .q-envoyer { border:0; background:var(--marque); color:var(--marque-txt); }
+.questions .q-passer { border:1px solid var(--bord); background:transparent; color:var(--texte-2); }
+.questions .message { margin-top:10px; }
 .telephone { justify-self:center; width:300px; border-radius:36px; padding:14px; background:#1d2027; box-shadow:0 24px 60px rgba(0,0,0,.25); }
 .ecran { border-radius:24px; background:var(--fond); padding:16px 14px 20px; min-height:520px; }
 .ecran .titre { font-weight:700; font-size:1.05rem; margin:4px 4px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -125,6 +139,7 @@ footer.bas { padding:32px 0 48px; color:var(--texte-2); font-size:.95rem; text-a
       <div class="piege" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
       <p class="message" role="status" aria-live="polite"></p>
     </form>
+    <div class="questions" hidden><p class="q-titre">Merci ! Encore 20 secondes ?</p><p class="q-intro">Facultatif : vos réponses nous aident à préparer Trackcover pour vous.</p><fieldset><legend>Où recevez-vous vos mails de commande ? (plusieurs choix possibles)</legend><div class="cases"><label><input type="checkbox" data-groupe="MESSAGERIES" value="Gmail"> Gmail</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Outlook-Hotmail-Live"> Outlook / Hotmail / Live</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Orange-Wanadoo"> Orange / Wanadoo</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="SFR-Neuf"> SFR / Neuf</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Free"> Free</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="laposte.net"> laposte.net</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="iCloud"> iCloud</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Yahoo-AOL"> Yahoo / AOL</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Autre"> Autre</label></div></fieldset><label class="liste">Votre téléphone<select name="TELEPHONE"><option value="">Choisir…</option><option value="1">Android</option><option value="2">iPhone</option><option value="3">Les deux</option></select></label><label class="liste">Votre pays<select name="PAYS"><option value="">Choisir…</option><option value="1">France</option><option value="2">Belgique</option><option value="3">Suisse</option><option value="4">Canada</option><option value="5">Portugal</option><option value="6">Brésil</option><option value="7">Espagne</option><option value="8">Allemagne</option><option value="9">États-Unis</option><option value="10">Royaume-Uni</option><option value="11">Chili</option><option value="12">Indonésie</option><option value="13">Autre</option></select></label><label class="liste">Vous êtes plutôt…<select name="PROFIL"><option value="">Choisir…</option><option value="1">J&#x27;achète en ligne</option><option value="2">Je vends (Vinted, Leboncoin…)</option><option value="3">Les deux</option></select></label><label class="liste">Commandes en ligne par mois<select name="COMMANDES_MOIS"><option value="">Choisir…</option><option value="1">1 à 3</option><option value="2">4 à 10</option><option value="3">Plus de 10</option></select></label><fieldset><legend>Sites que vous utilisez le plus</legend><div class="cases"><label><input type="checkbox" data-groupe="SITES" value="Amazon"> Amazon</label><label><input type="checkbox" data-groupe="SITES" value="AliExpress-Temu-Shein"> AliExpress / Temu / Shein</label><label><input type="checkbox" data-groupe="SITES" value="Vinted"> Vinted</label><label><input type="checkbox" data-groupe="SITES" value="Leboncoin"> Leboncoin</label><label><input type="checkbox" data-groupe="SITES" value="Cdiscount"> Cdiscount</label><label><input type="checkbox" data-groupe="SITES" value="Fnac-Darty"> Fnac / Darty</label><label><input type="checkbox" data-groupe="SITES" value="Autre"> Autre</label></div></fieldset><label class="liste">Comment avez-vous connu Trackcover ?<select name="SOURCE"><option value="">Choisir…</option><option value="1">Capoeira</option><option value="2">Facebook</option><option value="3">Instagram</option><option value="4">TikTok</option><option value="5">Bouche-à-oreille</option><option value="6">Autre</option></select></label><label class="beta"><input type="checkbox" name="BETA" value="1"> Je veux bien tester la version bêta</label><div class="q-boutons"><button type="button" class="q-envoyer">Envoyer</button><button type="button" class="q-passer">Passer</button></div><p class="message" role="status" aria-live="polite"></p></div>
   </div>
   <div>
     <div class="telephone" aria-hidden="true">
@@ -190,6 +205,7 @@ footer.bas { padding:32px 0 48px; color:var(--texte-2); font-size:.95rem; text-a
       <div class="piege" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></div>
       <p class="message" role="status" aria-live="polite"></p>
     </form>
+    <div class="questions" hidden><p class="q-titre">Merci ! Encore 20 secondes ?</p><p class="q-intro">Facultatif : vos réponses nous aident à préparer Trackcover pour vous.</p><fieldset><legend>Où recevez-vous vos mails de commande ? (plusieurs choix possibles)</legend><div class="cases"><label><input type="checkbox" data-groupe="MESSAGERIES" value="Gmail"> Gmail</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Outlook-Hotmail-Live"> Outlook / Hotmail / Live</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Orange-Wanadoo"> Orange / Wanadoo</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="SFR-Neuf"> SFR / Neuf</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Free"> Free</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="laposte.net"> laposte.net</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="iCloud"> iCloud</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Yahoo-AOL"> Yahoo / AOL</label><label><input type="checkbox" data-groupe="MESSAGERIES" value="Autre"> Autre</label></div></fieldset><label class="liste">Votre téléphone<select name="TELEPHONE"><option value="">Choisir…</option><option value="1">Android</option><option value="2">iPhone</option><option value="3">Les deux</option></select></label><label class="liste">Votre pays<select name="PAYS"><option value="">Choisir…</option><option value="1">France</option><option value="2">Belgique</option><option value="3">Suisse</option><option value="4">Canada</option><option value="5">Portugal</option><option value="6">Brésil</option><option value="7">Espagne</option><option value="8">Allemagne</option><option value="9">États-Unis</option><option value="10">Royaume-Uni</option><option value="11">Chili</option><option value="12">Indonésie</option><option value="13">Autre</option></select></label><label class="liste">Vous êtes plutôt…<select name="PROFIL"><option value="">Choisir…</option><option value="1">J&#x27;achète en ligne</option><option value="2">Je vends (Vinted, Leboncoin…)</option><option value="3">Les deux</option></select></label><label class="liste">Commandes en ligne par mois<select name="COMMANDES_MOIS"><option value="">Choisir…</option><option value="1">1 à 3</option><option value="2">4 à 10</option><option value="3">Plus de 10</option></select></label><fieldset><legend>Sites que vous utilisez le plus</legend><div class="cases"><label><input type="checkbox" data-groupe="SITES" value="Amazon"> Amazon</label><label><input type="checkbox" data-groupe="SITES" value="AliExpress-Temu-Shein"> AliExpress / Temu / Shein</label><label><input type="checkbox" data-groupe="SITES" value="Vinted"> Vinted</label><label><input type="checkbox" data-groupe="SITES" value="Leboncoin"> Leboncoin</label><label><input type="checkbox" data-groupe="SITES" value="Cdiscount"> Cdiscount</label><label><input type="checkbox" data-groupe="SITES" value="Fnac-Darty"> Fnac / Darty</label><label><input type="checkbox" data-groupe="SITES" value="Autre"> Autre</label></div></fieldset><label class="liste">Comment avez-vous connu Trackcover ?<select name="SOURCE"><option value="">Choisir…</option><option value="1">Capoeira</option><option value="2">Facebook</option><option value="3">Instagram</option><option value="4">TikTok</option><option value="5">Bouche-à-oreille</option><option value="6">Autre</option></select></label><label class="beta"><input type="checkbox" name="BETA" value="1"> Je veux bien tester la version bêta</label><div class="q-boutons"><button type="button" class="q-envoyer">Envoyer</button><button type="button" class="q-passer">Passer</button></div><p class="message" role="status" aria-live="polite"></p></div>
 </section>
 </main>
 </div>
@@ -218,6 +234,64 @@ document.querySelectorAll("nav.langues a").forEach(a => a.addEventListener("clic
   b.style.display = "flex";
 })();
 
+// Liste d'attente. Sans bloc de questions : envoi direct, comme avant. Avec le bloc (langues listées dans
+// _reglages.brevo_questions) : les questions s'affichent aussitôt et l'inscription part UNE seule fois vers Brevo
+// (un seul mail de confirmation : un second envoi en provoque un second, essai du 15/12/2026) : « Envoyer » (avec
+// les réponses), « Passer », ou départ / masquage de la page (adresse seule, par sendBeacon).
+const ATTENTE = [];
+
+function donneesDeBase(adresse) {
+  const d = new FormData();
+  d.append("EMAIL", adresse);
+  d.append("OPT_IN", "1");
+  d.append("email_address_check", "");
+  d.append("locale", LANG);
+  return d;
+}
+
+function ajouterReponses(d, bloc) {
+  bloc.querySelectorAll("select").forEach(s => { if (s.value) d.append(s.name, s.value); });
+  ["MESSAGERIES", "SITES"].forEach(g => {
+    const choix = [...bloc.querySelectorAll(`input[data-groupe="${g}"]:checked`)].map(c => c.value);
+    if (choix.length) d.append(g + "[]", JSON.stringify(choix));
+  });
+  const beta = bloc.querySelector("input[name=BETA]");
+  if (beta && beta.checked) d.append("BETA", "1");
+}
+
+async function envoyer(d) {
+  await fetch(BREVO_FORM_URL, { method: "POST", body: d, mode: "no-cors" });
+}
+
+function terminer(a, texte, classe) {
+  a.bloc.querySelectorAll("select, input, button").forEach(x => { x.disabled = true; });
+  a.bloc.querySelectorAll("fieldset, label, .q-boutons, .q-intro").forEach(x => { x.hidden = true; });
+  const m = a.bloc.querySelector(".message"); m.className = "message " + classe; m.textContent = texte;
+}
+
+async function partir(a, avecReponses) {
+  if (a.parti) return;
+  a.parti = true;
+  const d = donneesDeBase(a.adresse);
+  if (avecReponses) ajouterReponses(d, a.bloc);
+  try { await envoyer(d); terminer(a, D.ok, "ok"); }
+  catch (e) { a.parti = false; const m = a.bloc.querySelector(".message"); m.className = "message erreur"; m.textContent = D.erreur; }
+}
+
+function partirAuDepart() {
+  ATTENTE.forEach(a => {
+    if (a.parti) return;
+    a.parti = true;
+    const d = donneesDeBase(a.adresse);
+    if (!(navigator.sendBeacon && navigator.sendBeacon(BREVO_FORM_URL, d))) {
+      fetch(BREVO_FORM_URL, { method: "POST", body: d, mode: "no-cors", keepalive: true }).catch(() => {});
+    }
+    terminer(a, D.ok, "ok");
+  });
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") partirAuDepart(); });
+window.addEventListener("pagehide", partirAuDepart);
+
 document.querySelectorAll("form.attente").forEach(f => {
   f.addEventListener("submit", async ev => {
     ev.preventDefault();
@@ -227,14 +301,19 @@ document.querySelectorAll("form.attente").forEach(f => {
     if (!accord.checked) { msg.textContent = D.e_accord; msg.classList.add("erreur"); return; }
     if (f.querySelector("input[name=email_address_check]").value) return;
     if (!BREVO_FORM_URL) { msg.textContent = D.bientot; return; }
+    const bloc = f.nextElementSibling && f.nextElementSibling.classList.contains("questions") ? f.nextElementSibling : null;
+    if (bloc) {
+      const a = { adresse: mail.value.trim(), bloc: bloc, parti: false };
+      ATTENTE.push(a);
+      f.hidden = true; bloc.hidden = false;
+      bloc.querySelector(".q-envoyer").addEventListener("click", () => partir(a, true));
+      bloc.querySelector(".q-passer").addEventListener("click", () => partir(a, false));
+      bloc.querySelector(".q-titre").setAttribute("tabindex", "-1"); bloc.querySelector(".q-titre").focus();
+      return;
+    }
     const bouton = f.querySelector("button"); bouton.disabled = true;
-    const donnees = new FormData();
-    donnees.append("EMAIL", mail.value.trim());
-    donnees.append("OPT_IN", "1");
-    donnees.append("email_address_check", "");
-    donnees.append("locale", LANG);
     try {
-      await fetch(BREVO_FORM_URL, { method: "POST", body: donnees, mode: "no-cors" });
+      await envoyer(donneesDeBase(mail.value.trim()));
       msg.textContent = D.ok; msg.classList.add("ok"); f.reset();
     } catch (e) {
       msg.textContent = D.erreur; msg.classList.add("erreur");

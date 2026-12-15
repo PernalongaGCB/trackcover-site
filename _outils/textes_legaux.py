@@ -9,9 +9,11 @@ en cas de rachat incluse. Textes rédigés par Claude, à faire relire par un av
 publique (point juridique déjà prévu dans la roadmap).
 """
 
-MAJ_CONF = {"fr": "13 décembre 2026", "en": "13 December 2026", "es": "13 de diciembre de 2026",
-            "pt": "13 de dezembro de 2026", "de": "13. Dezember 2026"}
-MAJ_CGU = MAJ_CONF
+MAJ_CGU = {"fr": "13 décembre 2026", "en": "13 December 2026", "es": "13 de diciembre de 2026",
+           "pt": "13 de dezembro de 2026", "de": "13. Dezember 2026"}
+# 15/12/2026 : questions facultatives de la liste d'attente (seule la page Confidentialité change).
+MAJ_CONF = {"fr": "15 décembre 2026", "en": "15 December 2026", "es": "15 de diciembre de 2026",
+            "pt": "15 de dezembro de 2026", "de": "15. Dezember 2026"}
 
 CHEMINS = {
     "fr": {"conf": "/confidentialite/", "cgu": "/conditions/"},
@@ -73,7 +75,7 @@ TEXTES["fr"] = {
                 "Le moins de données possible : seulement ce qu'il faut pour afficher vos achats.")),
             ("Âge minimum", p("Trackcover est réservé aux personnes de 15 ans et plus.")),
             ("Liste d'attente (site trackcover.app)", ul(
-                "Si vous vous inscrivez à la liste d'attente, nous gardons seulement votre adresse e-mail, la langue de la page et la date de votre accord.",
+                "Si vous vous inscrivez à la liste d'attente, nous gardons votre adresse e-mail, la langue de la page et la date de votre accord. Si vous choisissez de répondre aux questions facultatives proposées juste après, nous gardons aussi vos réponses (messageries où vous recevez vos commandes, type de téléphone, pays, habitudes d'achat en ligne, comment vous avez connu Trackcover, envie de tester la bêta). Elles servent uniquement à préparer Trackcover et sa bêta.",
                 "Elle sert uniquement à vous prévenir de l'ouverture de la bêta et du lancement de Trackcover. Aucune publicité, aucune revente, aucun partage.",
                 "Vous confirmez votre inscription en cliquant sur le lien de l'e-mail de confirmation (double confirmation).",
                 "Les inscriptions sont gérées pour notre compte par Brevo (Sendinblue SAS, France), qui les héberge dans l'Union européenne.",
@@ -167,7 +169,7 @@ TEXTES["en"] = {
                 "As little data as possible: only what is needed to show your orders.")),
             ("Minimum age", p("Trackcover is for people aged 15 and over.")),
             ("Waitlist (trackcover.app website)", ul(
-                "If you join the waitlist, we only keep your email address, the language of the page and the date of your consent.",
+                "If you join the waitlist, we keep your email address, the language of the page and the date of your consent. If you choose to answer the optional questions shown right after, we also keep your answers (email services where you receive your orders, type of phone, country, online shopping habits, how you heard about Trackcover, interest in testing the beta). They are used only to prepare Trackcover and its beta.",
                 "It is only used to tell you when the Trackcover beta and launch open. No advertising, no resale, no sharing.",
                 "You confirm your sign-up by clicking the link in the confirmation email (double opt-in).",
                 "Sign-ups are managed on our behalf by Brevo (Sendinblue SAS, France), which hosts them in the European Union.",
@@ -261,7 +263,7 @@ TEXTES["es"] = {
                 "Los menos datos posibles: solo lo necesario para mostrar tus compras.")),
             ("Edad mínima", p("Trackcover está reservado a personas de 15 años o más.")),
             ("Lista de espera (sitio trackcover.app)", ul(
-                "Si te apuntas a la lista de espera, solo guardamos tu dirección de correo, el idioma de la página y la fecha de tu consentimiento.",
+                "Si te apuntas a la lista de espera, guardamos tu dirección de correo, el idioma de la página y la fecha de tu consentimiento. Si decides responder a las preguntas opcionales que aparecen justo después, también guardamos tus respuestas (servicios de correo donde recibes tus pedidos, tipo de teléfono, país, hábitos de compra en línea, cómo conociste Trackcover, interés en probar la beta). Solo sirven para preparar Trackcover y su beta.",
                 "Solo sirve para avisarte de la apertura de la beta y del lanzamiento de Trackcover. Sin publicidad, sin reventa, sin cesión.",
                 "Confirmas tu inscripción haciendo clic en el enlace del correo de confirmación (doble confirmación).",
                 "Las inscripciones las gestiona por nuestra cuenta Brevo (Sendinblue SAS, Francia), que las aloja en la Unión Europea.",
@@ -355,7 +357,7 @@ TEXTES["pt"] = {
                 "O mínimo de dados possível: apenas o necessário para mostrar as suas compras.")),
             ("Idade mínima", p("O Trackcover destina-se a pessoas com 15 anos ou mais.")),
             ("Lista de espera (site trackcover.app)", ul(
-                "Se se inscrever na lista de espera, guardamos apenas o seu endereço de e-mail, o idioma da página e a data do seu consentimento.",
+                "Se se inscrever na lista de espera, guardamos o seu endereço de e-mail, o idioma da página e a data do seu consentimento. Se decidir responder às perguntas opcionais apresentadas logo a seguir, guardamos também as suas respostas (serviços de e-mail onde recebe as suas encomendas, tipo de telemóvel, país, hábitos de compra online, como conheceu o Trackcover, interesse em testar a beta). Servem apenas para preparar o Trackcover e a sua beta.",
                 "Serve apenas para o avisar da abertura da beta e do lançamento do Trackcover. Sem publicidade, sem revenda, sem partilha.",
                 "Confirma a inscrição clicando no link do e-mail de confirmação (dupla confirmação).",
                 "As inscrições são geridas por nossa conta pela Brevo (Sendinblue SAS, França), que as aloja na União Europeia.",
@@ -449,7 +451,7 @@ TEXTES["de"] = {
                 "So wenig Daten wie möglich: nur, was nötig ist, um deine Bestellungen anzuzeigen.")),
             ("Mindestalter", p("Trackcover ist für Personen ab 15 Jahren.")),
             ("Warteliste (Website trackcover.app)", ul(
-                "Wenn du dich für die Warteliste einträgst, speichern wir nur deine E-Mail-Adresse, die Sprache der Seite und das Datum deiner Einwilligung.",
+                "Wenn du dich für die Warteliste einträgst, speichern wir deine E-Mail-Adresse, die Sprache der Seite und das Datum deiner Einwilligung. Wenn du die freiwilligen Fragen beantwortest, die direkt danach erscheinen, speichern wir auch deine Antworten (E-Mail-Dienste, bei denen du deine Bestellungen erhältst, Art des Handys, Land, Online-Einkaufsgewohnheiten, wie du von Trackcover erfahren hast, Interesse an der Beta). Sie dienen nur dazu, Trackcover und die Beta vorzubereiten.",
                 "Sie dient nur dazu, dich über den Start der Beta und von Trackcover zu informieren. Keine Werbung, kein Weiterverkauf, keine Weitergabe.",
                 "Du bestätigst deine Anmeldung mit dem Link in der Bestätigungs-E-Mail (Double-Opt-in).",
                 "Die Anmeldungen verwaltet in unserem Auftrag Brevo (Sendinblue SAS, Frankreich), das sie in der Europäischen Union speichert.",

@@ -6,7 +6,11 @@
    "es": "https://059784d0.sibforms.com/serve/MUIFAF12-Dg_wocsqPHo2zfO038Hpp9OxcUefrgvx0drc821MK7Ko16NFDShm8GAS3xVAYb3NNrDWaCSu10HLC23CxE_CA3VIGHDhP2WfRo315xBB4b_D9i6zD5LT1gRMsFZOF-P__rcYoXQvhelSLrqNysN0iMRPmUXC2ycTMNpOsKQrbZHB4YeqE4l1hUQgoiAJ-IQwlb34sFY5A==",
    "pt": "https://059784d0.sibforms.com/serve/MUIFACAef0IbFCz3ROm9kdKJlAFkQTV0Hk6idg5nSVAzJdAj2e-YZbxVhaRXOJUno_h6_g5_YSpEAI8V9wFy1qTLbETg-SYx1uxsabJi4d-4byLm5EyR0VgofYvRnS1cH9ZAaewe12yitg4oNXsz75TYEcsoKDq7sgbW-uQs5Xk-KUF34YxvLi5SuTUQRCnp6QGG8lOP1CdFq5_g2g==",
    "de": "https://059784d0.sibforms.com/serve/MUIFAM9dDFcWSSIGnPQjfXvvaaBMp2ZnA6kopdrN5m1lXuW6phTLpBtKHy8cFmmVHomPvUj4Z8DwV2XrgYFT6Z71vBCba25i_dTumm4e-wN4UJMPRWIXXLnfvO536Aaw1XhJWMAwZjYqqJsJ_s81rk_HNI26V_zL0fy9fQLLikf75uSxtkKmC5MoEc41aYqzRzVnOgsW7iZNOPMCFQ=="
-  }
+  },
+  "brevo_questions": [
+   "fr"
+  ],
+  "_note_questions": "Langues dont le formulaire Brevo a reçu les 8 champs (H-site du 15/12/2026). Les autres langues gardent l'inscription en un seul envoi, sans questions."
  },
  "fr": {
   "langue": "Langue",
@@ -83,7 +87,54 @@
   "og_desc": "Toutes vos commandes en ligne et tous vos colis, au même endroit, sans rien saisir.",
   "conf": "/confidentialite/",
   "suggere": "Cette page existe en français",
-  "fermer": "Fermer"
+  "fermer": "Fermer",
+  "questions": {
+   "titre": "Merci ! Encore 20 secondes ?",
+   "intro": "Facultatif : vos réponses nous aident à préparer Trackcover pour vous.",
+   "choisir": "Choisir…",
+   "envoyer": "Envoyer",
+   "passer": "Passer",
+   "messageries": "Où recevez-vous vos mails de commande ? (plusieurs choix possibles)",
+   "telephone": "Votre téléphone",
+   "pays": "Votre pays",
+   "profil": "Vous êtes plutôt…",
+   "commandes": "Commandes en ligne par mois",
+   "sites": "Sites que vous utilisez le plus",
+   "source": "Comment avez-vous connu Trackcover ?",
+   "beta": "Je veux bien tester la version bêta",
+   "v_tel": [
+    "Android",
+    "iPhone",
+    "Les deux"
+   ],
+   "v_profil": [
+    "J'achète en ligne",
+    "Je vends (Vinted, Leboncoin…)",
+    "Les deux"
+   ],
+   "v_cmd": [
+    "1 à 3",
+    "4 à 10",
+    "Plus de 10"
+   ],
+   "v_bouche": "Bouche-à-oreille",
+   "v_pays": [
+    "France",
+    "Belgique",
+    "Suisse",
+    "Canada",
+    "Portugal",
+    "Brésil",
+    "Espagne",
+    "Allemagne",
+    "États-Unis",
+    "Royaume-Uni",
+    "Chili",
+    "Indonésie",
+    "Autre"
+   ],
+   "autre": "Autre"
+  }
  },
  "en": {
   "langue": "Language",
@@ -160,7 +211,54 @@
   "og_desc": "All your online orders and parcels in one place, nothing to type in.",
   "conf": "/en/privacy/",
   "suggere": "This page is available in English",
-  "fermer": "Close"
+  "fermer": "Close",
+  "questions": {
+   "titre": "Thanks! 20 more seconds?",
+   "intro": "Optional: helps us get Trackcover ready for you.",
+   "choisir": "Choose…",
+   "envoyer": "Send",
+   "passer": "Skip",
+   "messageries": "Where do you receive your order emails? (choose all that apply)",
+   "telephone": "Your phone",
+   "pays": "Your country",
+   "profil": "You mostly…",
+   "commandes": "Online orders per month",
+   "sites": "Sites you use most",
+   "source": "How did you hear about Trackcover?",
+   "beta": "I'd like to test the beta version",
+   "v_tel": [
+    "Android",
+    "iPhone",
+    "Both"
+   ],
+   "v_profil": [
+    "Buy online",
+    "Sell (Vinted, eBay…)",
+    "Both"
+   ],
+   "v_cmd": [
+    "1–3",
+    "4–10",
+    "More than 10"
+   ],
+   "v_bouche": "Word of mouth",
+   "v_pays": [
+    "France",
+    "Belgium",
+    "Switzerland",
+    "Canada",
+    "Portugal",
+    "Brazil",
+    "Spain",
+    "Germany",
+    "United States",
+    "United Kingdom",
+    "Chile",
+    "Indonesia",
+    "Other"
+   ],
+   "autre": "Other"
+  }
  },
  "es": {
   "langue": "Idioma",
@@ -237,7 +335,54 @@
   "og_desc": "Todos tus pedidos online y todos tus paquetes, en un solo lugar, sin escribir nada.",
   "conf": "/es/privacidad/",
   "suggere": "Esta página está disponible en español",
-  "fermer": "Cerrar"
+  "fermer": "Cerrar",
+  "questions": {
+   "titre": "¡Gracias! ¿20 segundos más?",
+   "intro": "Opcional: nos ayuda a preparar Trackcover para ti.",
+   "choisir": "Elige…",
+   "envoyer": "Enviar",
+   "passer": "Omitir",
+   "messageries": "¿Dónde recibes los correos de tus pedidos? (puedes marcar varios)",
+   "telephone": "Tu teléfono",
+   "pays": "Tu país",
+   "profil": "Sueles…",
+   "commandes": "Pedidos en línea al mes",
+   "sites": "Sitios que más usas",
+   "source": "¿Cómo conociste Trackcover?",
+   "beta": "Quiero probar la versión beta",
+   "v_tel": [
+    "Android",
+    "iPhone",
+    "Ambos"
+   ],
+   "v_profil": [
+    "Comprar en línea",
+    "Vender (Vinted, Wallapop…)",
+    "Ambas"
+   ],
+   "v_cmd": [
+    "1–3",
+    "4–10",
+    "Más de 10"
+   ],
+   "v_bouche": "Boca a boca",
+   "v_pays": [
+    "Francia",
+    "Bélgica",
+    "Suiza",
+    "Canadá",
+    "Portugal",
+    "Brasil",
+    "España",
+    "Alemania",
+    "Estados Unidos",
+    "Reino Unido",
+    "Chile",
+    "Indonesia",
+    "Otro"
+   ],
+   "autre": "Otro"
+  }
  },
  "pt": {
   "langue": "Idioma",
@@ -314,7 +459,54 @@
   "og_desc": "Todas as suas compras online e encomendas, num só lugar, sem escrever nada.",
   "conf": "/pt/privacidade/",
   "suggere": "Esta página está disponível em português",
-  "fermer": "Fechar"
+  "fermer": "Fechar",
+  "questions": {
+   "titre": "Obrigado! Mais 20 segundos?",
+   "intro": "Opcional: ajuda-nos a preparar o Trackcover para si.",
+   "choisir": "Escolha…",
+   "envoyer": "Enviar",
+   "passer": "Saltar",
+   "messageries": "Onde recebe os e-mails das suas encomendas? (pode escolher vários)",
+   "telephone": "O seu telemóvel",
+   "pays": "O seu país",
+   "profil": "Costuma…",
+   "commandes": "Encomendas online por mês",
+   "sites": "Sites que mais usa",
+   "source": "Como conheceu o Trackcover?",
+   "beta": "Quero testar a versão beta",
+   "v_tel": [
+    "Android",
+    "iPhone",
+    "Ambos"
+   ],
+   "v_profil": [
+    "Comprar online",
+    "Vender (Vinted, OLX…)",
+    "Ambos"
+   ],
+   "v_cmd": [
+    "1–3",
+    "4–10",
+    "Mais de 10"
+   ],
+   "v_bouche": "Passa-palavra",
+   "v_pays": [
+    "França",
+    "Bélgica",
+    "Suíça",
+    "Canadá",
+    "Portugal",
+    "Brasil",
+    "Espanha",
+    "Alemanha",
+    "Estados Unidos",
+    "Reino Unido",
+    "Chile",
+    "Indonésia",
+    "Outro"
+   ],
+   "autre": "Outro"
+  }
  },
  "de": {
   "langue": "Sprache",
@@ -391,6 +583,53 @@
   "og_desc": "Alle Online-Bestellungen und Pakete an einem Ort, ohne etwas einzutippen.",
   "conf": "/de/datenschutz/",
   "suggere": "Diese Seite gibt es auch auf Deutsch",
-  "fermer": "Schließen"
+  "fermer": "Schließen",
+  "questions": {
+   "titre": "Danke! Noch 20 Sekunden?",
+   "intro": "Freiwillig: hilft uns, Trackcover für dich vorzubereiten.",
+   "choisir": "Auswählen…",
+   "envoyer": "Senden",
+   "passer": "Überspringen",
+   "messageries": "Wo bekommst du deine Bestell-E-Mails? (Mehrfachauswahl möglich)",
+   "telephone": "Dein Handy",
+   "pays": "Dein Land",
+   "profil": "Du bist eher…",
+   "commandes": "Online-Bestellungen pro Monat",
+   "sites": "Seiten, die du am meisten nutzt",
+   "source": "Wie hast du von Trackcover erfahren?",
+   "beta": "Ich möchte die Beta-Version testen",
+   "v_tel": [
+    "Android",
+    "iPhone",
+    "Beides"
+   ],
+   "v_profil": [
+    "Kaufst online",
+    "Verkaufst (Vinted, Kleinanzeigen…)",
+    "Beides"
+   ],
+   "v_cmd": [
+    "1–3",
+    "4–10",
+    "Mehr als 10"
+   ],
+   "v_bouche": "Mundpropaganda",
+   "v_pays": [
+    "Frankreich",
+    "Belgien",
+    "Schweiz",
+    "Kanada",
+    "Portugal",
+    "Brasilien",
+    "Spanien",
+    "Deutschland",
+    "USA",
+    "Vereinigtes Königreich",
+    "Chile",
+    "Indonesien",
+    "Andere"
+   ],
+   "autre": "Andere"
+  }
  }
 }
