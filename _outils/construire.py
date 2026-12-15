@@ -20,6 +20,9 @@ l'inscription part UNE seule fois vers Brevo (un seul mail de confirmation) : au
 réponses), sur « Passer », ou quand la personne quitte ou masque la page (adresse seule). Valeurs envoyées :
 numéros des catégories Brevo, liste JSON pour les choix multiples (fiche trackcover-brevo-questions-2026-12-14).
 Le pays est la première question ; les listes Sites et Messageries suivent le pays choisi (LISTES_PAYS, 15/12/2026).
+Anti-doublon (15/12/2026) : une adresse déjà envoyée depuis ce navigateur depuis moins de 30 minutes n'est pas
+renvoyée (chaque envoi déclenche un mail de confirmation Brevo) ; message « deja ». Le navigateur ne garde qu'une
+empreinte de l'adresse et l'heure (localStorage « trackcover-envois »), jamais l'adresse elle-même.
 """
 import datetime
 import html
@@ -34,7 +37,7 @@ RACINE = ICI.parent
 SITE = "https://trackcover.app"
 LANGUES = ["fr", "en", "es", "pt", "de"]           # la première est servie à la racine
 LOCALES = {"fr": "fr_FR", "en": "en_US", "es": "es_ES", "pt": "pt_PT", "de": "de_DE"}
-MESSAGES = ["e_mail", "e_accord", "ok", "bientot", "erreur"]
+MESSAGES = ["e_mail", "e_accord", "ok", "bientot", "erreur", "deja"]
 
 FORMULAIRE = """<form class="attente" novalidate>
       <input type="email" name="EMAIL" autocomplete="email" required placeholder="{{ph}}" aria-label="E-mail">

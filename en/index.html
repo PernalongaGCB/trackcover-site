@@ -217,7 +217,7 @@ footer.bas { padding:32px 0 48px; color:var(--texte-2); font-size:.95rem; text-a
 // Vide tant que le formulaire Brevo n'est pas créé : le bouton affiche alors un message d'attente. À régler dans _outils/textes.json → construire.py.
 const BREVO_FORM_URL = "https://059784d0.sibforms.com/serve/MUIFAPwpjzgft2Lhv_N6kKDwOpGHN41v6GKRZjspe3xl-y-5oxRIsFQvLi32hEzOZXlIn08LKHedEATWeohkNqNgQWFqV46srOFyz-6xkbdPOH2GQlVRstfDhVn15dNGpgS73Z-j-YDcF-8-Cj6P7jtHvPvejturlQ8tDg3WC1XGjfVoMk5k36sKHxx75PBeZ_4v00WXJWxP4maJpQ==";
 const LANG = "en";
-const D = {"e_mail": "Please enter a valid email address.", "e_accord": "Please tick the box to agree to receive the opening email.", "ok": "Thank you! A confirmation email is on its way: click the link inside to confirm your sign-up.", "bientot": "The waitlist opens in a few days. Come back soon, or write to contact@trackcover.app.", "erreur": "Your sign-up could not be sent. Please try again in a moment."};
+const D = {"e_mail": "Please enter a valid email address.", "e_accord": "Please tick the box to agree to receive the opening email.", "ok": "Thank you! A confirmation email is on its way: click the link inside to confirm your sign-up.", "bientot": "The waitlist opens in a few days. Come back soon, or write to contact@trackcover.app.", "erreur": "Your sign-up could not be sent. Please try again in a moment.", "deja": "You have already signed up with this address: check your inbox (and spam folder) to confirm."};
 const SUGG = {"fr": {"texte": "Cette page existe en français", "url": "/"}, "en": {"texte": "This page is available in English", "url": "/en/"}, "es": {"texte": "Esta página está disponible en español", "url": "/es/"}, "pt": {"texte": "Esta página está disponível em português", "url": "/pt/"}, "de": {"texte": "Diese Seite gibt es auch auf Deutsch", "url": "/de/"}};
 
 // Langue : on retient le choix fait via le menu ; on propose (sans rediriger) la langue du navigateur si elle diffère.
@@ -239,6 +239,31 @@ document.querySelectorAll("nav.langues a").forEach(a => a.addEventListener("clic
 // (un seul mail de confirmation : un second envoi en provoque un second, essai du 15/12/2026) : « Envoyer » (avec
 // les réponses), « Passer », ou départ / masquage de la page (adresse seule, par sendBeacon).
 const ATTENTE = [];
+
+// Anti-doublon : chaque envoi vers Brevo déclenche un mail de confirmation. Une adresse déjà envoyée depuis ce
+// navigateur depuis moins de DELAI_DOUBLON n'est pas renvoyée (autre onglet, page rechargée, nouvel essai).
+// On ne garde qu'une empreinte de l'adresse (jamais l'adresse) et l'heure ; sans stockage possible, rien ne change.
+const DELAI_DOUBLON = 30 * 60 * 1000, CLE_ENVOIS = "trackcover-envois";
+function empreinte(adresse) {
+  let h = 0x811c9dc5; const s = adresse.trim().toLowerCase();
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36);
+}
+function envoisRecents() {
+  let e = {}; try { e = JSON.parse(localStorage.getItem(CLE_ENVOIS) || "{}") || {}; } catch (x) { e = {}; }
+  const maintenant = Date.now(), garde = {};
+  Object.keys(e).forEach(k => { if (maintenant - e[k] < DELAI_DOUBLON) garde[k] = e[k]; });
+  return garde;
+}
+function dejaEnvoyee(adresse) { return empreinte(adresse) in envoisRecents(); }
+function oublierEnvoi(adresse) {
+  const e = envoisRecents(); delete e[empreinte(adresse)];
+  try { localStorage.setItem(CLE_ENVOIS, JSON.stringify(e)); } catch (x) {}
+}
+function noterEnvoi(adresse) {
+  const e = envoisRecents(); e[empreinte(adresse)] = Date.now();
+  try { localStorage.setItem(CLE_ENVOIS, JSON.stringify(e)); } catch (x) {}
+}
 
 function donneesDeBase(adresse) {
   const d = new FormData();
@@ -288,16 +313,20 @@ function terminer(a, texte, classe) {
 async function partir(a, avecReponses) {
   if (a.parti) return;
   a.parti = true;
+  if (dejaEnvoyee(a.adresse)) { terminer(a, D.deja, "ok"); return; }   // envoyée entre-temps (autre onglet)
   const d = donneesDeBase(a.adresse);
   if (avecReponses) ajouterReponses(d, a.bloc);
+  noterEnvoi(a.adresse);
   try { await envoyer(d); terminer(a, D.ok, "ok"); }
-  catch (e) { a.parti = false; const m = a.bloc.querySelector(".message"); m.className = "message erreur"; m.textContent = D.erreur; }
+  catch (e) { a.parti = false; oublierEnvoi(a.adresse); const m = a.bloc.querySelector(".message"); m.className = "message erreur"; m.textContent = D.erreur; }
 }
 
 function partirAuDepart() {
   ATTENTE.forEach(a => {
     if (a.parti) return;
     a.parti = true;
+    if (dejaEnvoyee(a.adresse)) { terminer(a, D.deja, "ok"); return; }
+    noterEnvoi(a.adresse);
     const d = donneesDeBase(a.adresse);
     if (!(navigator.sendBeacon && navigator.sendBeacon(BREVO_FORM_URL, d))) {
       fetch(BREVO_FORM_URL, { method: "POST", body: d, mode: "no-cors", keepalive: true }).catch(() => {});
@@ -317,6 +346,7 @@ document.querySelectorAll("form.attente").forEach(f => {
     if (!accord.checked) { msg.textContent = D.e_accord; msg.classList.add("erreur"); return; }
     if (f.querySelector("input[name=email_address_check]").value) return;
     if (!BREVO_FORM_URL) { msg.textContent = D.bientot; return; }
+    if (dejaEnvoyee(mail.value)) { msg.textContent = D.deja; msg.classList.add("ok"); return; }
     const bloc = f.nextElementSibling && f.nextElementSibling.classList.contains("questions") ? f.nextElementSibling : null;
     if (bloc) {
       const a = { adresse: mail.value.trim(), bloc: bloc, parti: false };
@@ -331,10 +361,13 @@ document.querySelectorAll("form.attente").forEach(f => {
       return;
     }
     const bouton = f.querySelector("button"); bouton.disabled = true;
+    const adresse = mail.value.trim();
+    noterEnvoi(adresse);
     try {
-      await envoyer(donneesDeBase(mail.value.trim()));
+      await envoyer(donneesDeBase(adresse));
       msg.textContent = D.ok; msg.classList.add("ok"); f.reset();
     } catch (e) {
+      oublierEnvoi(adresse);
       msg.textContent = D.erreur; msg.classList.add("erreur");
     } finally { bouton.disabled = false; }
   });
