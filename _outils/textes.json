@@ -8,9 +8,13 @@
    "de": "https://059784d0.sibforms.com/serve/MUIFAM9dDFcWSSIGnPQjfXvvaaBMp2ZnA6kopdrN5m1lXuW6phTLpBtKHy8cFmmVHomPvUj4Z8DwV2XrgYFT6Z71vBCba25i_dTumm4e-wN4UJMPRWIXXLnfvO536Aaw1XhJWMAwZjYqqJsJ_s81rk_HNI26V_zL0fy9fQLLikf75uSxtkKmC5MoEc41aYqzRzVnOgsW7iZNOPMCFQ=="
   },
   "brevo_questions": [
-   "fr"
+   "fr",
+   "en",
+   "es",
+   "pt",
+   "de"
   ],
-  "_note_questions": "Langues dont le formulaire Brevo a reçu les 8 champs (H-site du 15/12/2026). Les autres langues gardent l'inscription en un seul envoi, sans questions."
+  "_note_questions": "Langues dont le formulaire Brevo a reçu les 8 champs (FR le 15/12/2026, EN, ES, PT et DE le 15/12/2026, vérifiés dans leur code). Les autres langues gardent l'inscription en un seul envoi, sans questions."
  },
  "fr": {
   "langue": "Langue",
