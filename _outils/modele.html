@@ -223,6 +223,22 @@ function ajouterReponses(d, bloc) {
   if (beta && beta.checked) d.append("BETA", "1");
 }
 
+// Listes Sites et Messageries selon le pays (données dans data-listes, construites par construire.py) : seules les
+// cases du pays choisi restent visibles ; une case masquée est décochée, pour ne jamais envoyer un choix invisible.
+function adapterListes(bloc) {
+  let L; try { L = JSON.parse(bloc.dataset.listes || ""); } catch (e) { return; }
+  const pays = bloc.querySelector("select[name=PAYS]");
+  const liste = L.pays[(pays && pays.value) || L.defaut] || L.pays[L.defaut];
+  ["SITES", "MESSAGERIES"].forEach(g => {
+    const rang = new Map(liste[g].map((v, i) => [v, i]));
+    bloc.querySelectorAll(`input[data-groupe="${g}"]`).forEach(c => {
+      const visible = rang.has(c.value), lab = c.closest("label");
+      lab.hidden = !visible; lab.style.order = visible ? rang.get(c.value) : "";
+      if (!visible) c.checked = false;
+    });
+  });
+}
+
 async function envoyer(d) {
   await fetch(BREVO_FORM_URL, { method: "POST", body: d, mode: "no-cors" });
 }
@@ -270,6 +286,9 @@ document.querySelectorAll("form.attente").forEach(f => {
       const a = { adresse: mail.value.trim(), bloc: bloc, parti: false };
       ATTENTE.push(a);
       f.hidden = true; bloc.hidden = false;
+      const pays = bloc.querySelector("select[name=PAYS]");
+      if (pays) pays.addEventListener("change", () => adapterListes(bloc));
+      adapterListes(bloc);
       bloc.querySelector(".q-envoyer").addEventListener("click", () => partir(a, true));
       bloc.querySelector(".q-passer").addEventListener("click", () => partir(a, false));
       bloc.querySelector(".q-titre").setAttribute("tabindex", "-1"); bloc.querySelector(".q-titre").focus();

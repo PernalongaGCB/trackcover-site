@@ -14,7 +14,7 @@
    "pt",
    "de"
   ],
-  "_note_questions": "Langues dont le formulaire Brevo a reçu les 8 champs (FR le 15/12/2026, EN, ES, PT et DE le 15/12/2026, vérifiés dans leur code). Les autres langues gardent l'inscription en un seul envoi, sans questions."
+  "_note_questions": "Langues dont le formulaire Brevo a reçu les 8 champs (FR le 15/12/2026, EN, ES, PT et DE le 15/12/2026, vérifiés dans leur code). Les autres langues gardent l'inscription en un seul envoi, sans questions. v_pays suit la numérotation Brevo (1 à 22, 13 = Autre) ; la page les trie par ordre alphabétique, « Autre » en dernier."
  },
  "fr": {
   "langue": "Langue",
@@ -135,7 +135,16 @@
     "Royaume-Uni",
     "Chili",
     "Indonésie",
-    "Autre"
+    "Autre",
+    "Mexique",
+    "Argentine",
+    "Colombie",
+    "Pérou",
+    "Uruguay",
+    "Venezuela",
+    "Équateur",
+    "Bolivie",
+    "Paraguay"
    ],
    "autre": "Autre"
   }
@@ -259,7 +268,16 @@
     "United Kingdom",
     "Chile",
     "Indonesia",
-    "Other"
+    "Other",
+    "Mexico",
+    "Argentina",
+    "Colombia",
+    "Peru",
+    "Uruguay",
+    "Venezuela",
+    "Ecuador",
+    "Bolivia",
+    "Paraguay"
    ],
    "autre": "Other"
   }
@@ -383,7 +401,16 @@
     "Reino Unido",
     "Chile",
     "Indonesia",
-    "Otro"
+    "Otro",
+    "México",
+    "Argentina",
+    "Colombia",
+    "Perú",
+    "Uruguay",
+    "Venezuela",
+    "Ecuador",
+    "Bolivia",
+    "Paraguay"
    ],
    "autre": "Otro"
   }
@@ -507,7 +534,16 @@
     "Reino Unido",
     "Chile",
     "Indonésia",
-    "Outro"
+    "Outro",
+    "México",
+    "Argentina",
+    "Colômbia",
+    "Peru",
+    "Uruguai",
+    "Venezuela",
+    "Equador",
+    "Bolívia",
+    "Paraguai"
    ],
    "autre": "Outro"
   }
@@ -631,7 +667,16 @@
     "Vereinigtes Königreich",
     "Chile",
     "Indonesien",
-    "Andere"
+    "Andere",
+    "Mexiko",
+    "Argentinien",
+    "Kolumbien",
+    "Peru",
+    "Uruguay",
+    "Venezuela",
+    "Ecuador",
+    "Bolivien",
+    "Paraguay"
    ],
    "autre": "Andere"
   }
